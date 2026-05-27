@@ -25,9 +25,10 @@ const navItems = [
   { to: '/bilans', label: 'Bilans financiers', icon: 'chart' },
 ]
 
-export default function Sidebar() {
+// Contenu interne de la sidebar, partage entre desktop et mobile.
+function SidebarContent({ onNavigate }) {
   return (
-    <aside className="flex w-[224px] flex-shrink-0 flex-col border-r border-line bg-white">
+    <>
       {/* Logo */}
       <div className="flex items-center gap-2.5 border-b border-line p-4">
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-400 text-sm font-semibold text-white">
@@ -46,6 +47,7 @@ export default function Sidebar() {
             key={item.to}
             to={item.to}
             end={item.end}
+            onClick={onNavigate}
             className={({ isActive }) =>
               `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] transition-colors ${
                 isActive
@@ -71,7 +73,7 @@ export default function Sidebar() {
       {/* Indicateur de mode */}
       {DEMO_MODE && (
         <div className="mx-3 mb-2 rounded-lg bg-warn-bg px-2.5 py-2 text-[10px] leading-relaxed text-warn-text">
-          <span className="font-medium">Mode démo</span> — données fictives.
+          <span className="font-medium">Mode demo</span> &mdash; donnees fictives.
           Branche Supabase via le fichier .env
         </div>
       )}
@@ -84,10 +86,57 @@ export default function Sidebar() {
           </div>
           <div className="min-w-0">
             <div className="text-xs font-medium text-ink">Karim Alami</div>
-            <div className="text-[10px] text-faint">Plan Pro · Maroc</div>
+            <div className="text-[10px] text-faint">Plan Pro &middot; Maroc</div>
           </div>
         </div>
       </div>
-    </aside>
+    </>
+  )
+}
+
+// Barre superieure mobile : visible uniquement sous le point de rupture md.
+export function MobileTopBar({ onOpenMenu }) {
+  return (
+    <div className="flex items-center gap-3 border-b border-line bg-white px-4 py-3 md:hidden">
+      <button
+        onClick={onOpenMenu}
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-line text-muted"
+        aria-label="Ouvrir le menu"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M3 12h18M3 6h18M3 18h18" />
+        </svg>
+      </button>
+      <div className="flex items-center gap-2">
+        <div className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-400 text-xs font-semibold text-white">
+          P
+        </div>
+        <span className="text-sm font-semibold text-ink">Promov</span>
+      </div>
+    </div>
+  )
+}
+
+// Sidebar principale.
+// - Desktop (md et plus) : colonne fixe toujours visible.
+// - Mobile : panneau coulissant par-dessus le contenu, ouvert via le hamburger.
+export default function Sidebar({ mobileOpen, onClose }) {
+  return (
+    <>
+      {/* Version desktop : fixe */}
+      <aside className="hidden w-[224px] flex-shrink-0 flex-col border-r border-line bg-white md:flex">
+        <SidebarContent />
+      </aside>
+
+      {/* Version mobile : panneau coulissant + voile sombre */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+          <aside className="absolute left-0 top-0 flex h-full w-[260px] flex-col bg-white shadow-xl fade-in">
+            <SidebarContent onNavigate={onClose} />
+          </aside>
+        </div>
+      )}
+    </>
   )
 }

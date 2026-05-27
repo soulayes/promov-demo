@@ -20,7 +20,8 @@ export default function LotsTab({ lots, devise, onModifierLot }) {
     )
 
   return (
-    <div>
+    <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <div className="min-w-[520px]">
       {/* En-tête de tableau */}
       <div className="grid grid-cols-[60px_1fr_70px_90px_110px_40px] gap-2 border-b border-line px-1 pb-2 text-[10px] font-medium uppercase tracking-wide text-faint">
         <div>Lot</div>
@@ -84,6 +85,7 @@ export default function LotsTab({ lots, devise, onModifierLot }) {
           </div>
         )
       })}
+      </div>
     </div>
   )
 }

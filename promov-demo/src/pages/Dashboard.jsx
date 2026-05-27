@@ -56,9 +56,9 @@ export default function Dashboard() {
         }
       />
 
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         {/* KPIs globaux */}
-        <div className="mb-6 grid grid-cols-4 gap-3">
+        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
           <KpiCard
             label="Programmes actifs"
             value={loading ? '·' : programmes.length}
@@ -93,7 +93,7 @@ export default function Dashboard() {
         >
           Programmes en cours
         </SectionTitle>
-        <div className="mb-6 grid grid-cols-2 gap-3">
+        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {loading
             ? [0, 1].map((i) => <Skeleton key={i} className="h-44" />)
             : programmes

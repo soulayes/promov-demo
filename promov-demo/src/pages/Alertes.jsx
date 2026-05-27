@@ -37,7 +37,7 @@ export default function Alertes() {
         sousTitre={`${alertes.filter((a) => !a.lue).length} alertes non lues`}
       />
 
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         <div className="mb-4 flex gap-1.5">
           {filtres.map((f) => (
             <button

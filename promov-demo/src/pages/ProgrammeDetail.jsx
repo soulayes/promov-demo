@@ -26,7 +26,7 @@ export default function ProgrammeDetail() {
 
   if (loadingProg)
     return (
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         <Skeleton className="mb-4 h-8 w-64" />
         <Skeleton className="h-44" />
       </div>
@@ -34,7 +34,7 @@ export default function ProgrammeDetail() {
 
   if (!programme)
     return (
-      <div className="p-7 text-center text-sm text-muted">
+      <div className="p-4 sm:p-7 text-center text-sm text-muted">
         Programme introuvable.
         <div className="mt-3">
           <Button onClick={() => navigate('/programmes')}>
@@ -63,7 +63,7 @@ export default function ProgrammeDetail() {
         }
       />
 
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         {/* Bandeau statut */}
         <div className="mb-5 flex items-center gap-3">
           <Badge label={st.label} bg={st.bg} text={st.text} />
@@ -73,7 +73,7 @@ export default function ProgrammeDetail() {
         </div>
 
         {/* KPIs du programme */}
-        <div className="mb-6 grid grid-cols-4 gap-3">
+        <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4">
           <KpiCard
             label="Total lots"
             value={loading ? '·' : stats.total}
@@ -99,12 +99,12 @@ export default function ProgrammeDetail() {
 
         {/* Onglets */}
         <div className="overflow-hidden rounded-xl border border-line bg-white">
-          <div className="flex border-b border-line px-3">
+          <div className="flex overflow-x-auto border-b border-line px-3">
             {ONGLETS.map((o) => (
               <button
                 key={o.key}
                 onClick={() => setOnglet(o.key)}
-                className={`-mb-px border-b-2 px-3 py-2.5 text-xs transition-colors ${
+                className={`-mb-px whitespace-nowrap border-b-2 px-3 py-2.5 text-xs transition-colors ${
                   onglet === o.key
                     ? 'border-brand-400 font-medium text-brand-800'
                     : 'border-transparent text-muted hover:text-ink'

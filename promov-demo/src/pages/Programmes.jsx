@@ -35,7 +35,7 @@ export default function Programmes() {
         }
       />
 
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         {/* Filtres par statut */}
         <div className="mb-4 flex flex-wrap gap-1.5">
           {FILTRES.map((f) => (
@@ -55,7 +55,7 @@ export default function Programmes() {
 
         {/* Grille de programmes */}
         {loading ? (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[0, 1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-44" />
             ))}
@@ -67,7 +67,7 @@ export default function Programmes() {
             sousTitre="Changez de filtre ou créez un nouveau programme"
           />
         ) : (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {visibles.map((p) => (
               <ProgrammeCard key={p.id} programme={p} />
             ))}
@@ -132,7 +132,7 @@ function NouveauProgrammeModal({ onClose, onCreate }) {
               placeholder="ex : Casablanca, Maroc"
             />
           </Champ>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Champ label="Pays">
               <select
                 className="input"

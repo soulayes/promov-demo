@@ -60,13 +60,13 @@ export default function Bilans() {
         sousTitre="Vue consolidée de tous les programmes"
       />
 
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         {loading ? (
           <Skeleton className="h-64" />
         ) : (
           <>
             {/* KPIs consolidés */}
-            <div className="mb-6 grid grid-cols-3 gap-3">
+            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <KpiCard
                 label="Recettes totales"
                 value={formatMontant(totalRecettes, '', true)}
@@ -130,6 +130,8 @@ export default function Bilans() {
 
             {/* Tableau détaillé */}
             <div className="overflow-hidden rounded-xl border border-line bg-white">
+             <div className="overflow-x-auto">
+              <div className="min-w-[560px]">
               <div className="grid grid-cols-[1fr_110px_110px_110px_80px] gap-2 border-b border-line bg-surface px-4 py-2.5 text-[10px] font-medium uppercase tracking-wide text-faint">
                 <div>Programme</div>
                 <div className="text-right">Recettes</div>
@@ -167,6 +169,8 @@ export default function Bilans() {
                   </div>
                 </div>
               ))}
+              </div>
+             </div>
             </div>
           </>
         )}

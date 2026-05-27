@@ -30,9 +30,9 @@ export default function Intervenants() {
         sousTitre={`${data.length} contacts sur l'ensemble des programmes`}
       />
 
-      <div className="p-7">
+      <div className="p-4 sm:p-7">
         {loading ? (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[0, 1, 2, 3].map((i) => (
               <Skeleton key={i} className="h-20" />
             ))}
@@ -40,7 +40,7 @@ export default function Intervenants() {
         ) : data.length === 0 ? (
           <EmptyState icon="👥" titre="Aucun intervenant enregistré" />
         ) : (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {data.map((it) => {
               const col = avatarColor(it.nom)
               return (

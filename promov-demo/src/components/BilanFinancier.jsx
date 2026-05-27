@@ -28,7 +28,7 @@ export default function BilanFinancier({ programmeId, devise = 'DH' }) {
   return (
     <div>
       {/* KPIs financiers */}
-      <div className="mb-5 grid grid-cols-4 gap-3">
+      <div className="mb-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         <KpiCard
           label="Recettes"
           value={formatMontant(totalRecettes, devise, true)}
